@@ -1,0 +1,120 @@
+@keyframes moveX {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-20px); }
+    75% { transform: translateX(20px); }
+}
+
+@keyframes spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes rgb-background {
+    0% { background-color: hsl(0, 100%, 50%); }
+    17% { background-color: hsl(60, 100%, 50%); }
+    33% { background-color: hsl(120, 100%, 50%); }
+    50% { background-color: hsl(180, 100%, 50%); }
+    67% { background-color: hsl(240, 100%, 50%); }
+    83% { background-color: hsl(300, 100%, 50%); }
+    100% { background-color: hsl(360, 100%, 50%); }
+}
+
+@keyframes rgb-text {
+    0% { color: hsl(0, 100%, 50%); }
+    17% { color: hsl(60, 100%, 50%); }
+    33% { color: hsl(120, 100%, 50%); }
+    50% { color: hsl(180, 100%, 50%); }
+    67% { color: hsl(240, 100%, 50%); }
+    83% { color: hsl(300, 100%, 50%); }
+    100% { color: hsl(360, 100%, 50%); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+body {
+    position: relative;
+    animation: rgb-background 10s linear infinite;
+    font-family: sans-serif;
+    margin: 0;
+    overflow: hidden;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: url('depositphotos_481049908-stock-illustration-many-different-spider-webs-with.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0.5;
+    z-index: -1;
+}
+
+.text-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
+    width: 100%;
+    align-items: center;
+}
+
+.spiderweb { position: absolute; width: 200px; height: 200px; filter: hue-rotate(180deg); z-index: 0; }
+#top-left { top: 0; left: 0; }
+#top-right { top: 0; right: 0; transform: scaleX(-1);}
+#bottom-left { bottom: 0; left: 0; transform: scaleY(-1);}
+#bottom-right { bottom: 0; right: 0; transform: scale(-1, -1);}
+
+h1 {
+    font-size: 10rem;
+    text-align: center;
+    text-shadow: 2px 2px 4px #000000;
+    z-index: 1;
+    margin: 0;
+}
+
+h1 span {
+    display: inline-block;
+    animation: moveX 2s ease-in-out infinite alternate, rgb-text 5s linear infinite;
+}
+
+#secret-button {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    font-family: 'Rubik Glitch', cursive;
+    font-size: 5rem;
+    padding: 20px 40px;
+    border: 5px solid white;
+    border-radius: 20px;
+    background: none;
+    cursor: pointer;
+    z-index: 100;
+}
+
+#secret-button span {
+    animation: rgb-text 5s linear infinite;
+}
+
+#flash-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    z-index: 9999;
+}
+
+#flash-overlay.fade-out {
+    animation: fadeOut 1s ease-out forwards;
+}
+
+.pyramid { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 0; height: 0; border-left: 150px solid transparent; border-right: 150px solid transparent; border-bottom: 260px solid #ffd700; animation: spin 4s linear infinite; z-index: 1; }
